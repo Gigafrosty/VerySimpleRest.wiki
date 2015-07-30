@@ -88,6 +88,10 @@ Annotation-based REST will automatically attempt to populate Method parameters w
 
 Lambda-based REST will make the REST URL parameters accessible through the `HttpRequest` parameter. You can get the `RestUrlParameter` object itself or call it indirectly through `HttpRequest` helper methods.
 
+# RestException
+
+In other to better handle unexpected exceptions in the server-side threads (so that the client is properly communicated to) I created a simple `RuntimeException` called `RestException`. It's only really worth noting here because if you pass a Consumer into the `RestException.setHandler()` method then that will allow you to handle `RestExceptions` in the way you want. For example, maybe you want to simply `printStackTrace()`, or perhaps you want to throw into Log4J, maybe you even want to grab exceptions in unit tests.
+
 # Other Implementations
 
 If you want to extend the rest server to handle REST interfaces determined by other means then you just need to extend the `RestHttpHandler` Class.
